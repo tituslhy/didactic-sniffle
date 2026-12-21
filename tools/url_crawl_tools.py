@@ -1,6 +1,8 @@
 from dotenv import find_dotenv, load_dotenv
 from tavily import TavilyClient
 
+_ = load_dotenv(find_dotenv())
+
 def crawl_url(url: str):
     """Crawl a URL using the Tavily API.
 

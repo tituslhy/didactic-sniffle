@@ -1,5 +1,6 @@
 import httpx
 
+
 async def get_exchange_rate(
     currency_from: str = "USD",
     currency_to: str = "EUR",
@@ -16,10 +17,11 @@ async def get_exchange_rate(
         A dictionary containing the exchange rate data, or an error message if the request fails.
     """    
     try:
-        response = httpx.get(
-            f"https://api.frankfurter.app/{currency_date}",
-            params={"from": currency_from, "to": currency_to},
-        )
+        async with httpx.AsyncClient() as client:
+            response = await client.get(
+                f"https://api.frankfurter.dev/v1/{currency_date}",
+                params={"from": currency_from, "to": currency_to},
+            )
         response.raise_for_status()
 
         data = response.json()
