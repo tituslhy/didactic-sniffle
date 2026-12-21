@@ -4,8 +4,4 @@ version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.14"
-dependencies = [
-    "fastmcp>=4.2.10",
- "langchain>=1.7.0",
- "langchain-tavily>=0.2.18",
-]
+dependencies = ["fastmcp>=4.2.10", "langchain>=1.7.0", "tavily-python>=0.8.5"]
